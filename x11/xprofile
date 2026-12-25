@@ -9,7 +9,9 @@ picom &		# picom for transparency
 #sxhkd & 		# hotkey daemon
 dunst &			# dunst for notifications
 setsid -f mopidy &		# mopidy music daemon
-setkeyboard &
+keyboardwatch &	# emulatekeyboard solo sin teclado externo, también al enchufar/desenchufar
+# autocutsel -fork &		# desactivado: pelea la ownership de selección con alacritty y auto-copiaba PRIMARY→CLIPBOARD
+# autocutsel -selection PRIMARY -fork &
 unclutter --timeout 10 &	# Remove mouse when idle
 syndaemon -K -i 0.5 -R -d & 	# Block touchpad while typing
 # pulseaudio --start &	# Start pulseaudio
@@ -17,8 +19,8 @@ syndaemon -K -i 0.5 -R -d & 	# Block touchpad while typing
 dwmblocks & 	# Start dwm status bar
 
 # Start sync services
-nextcloud --background &
-onedrive --monitor &
+# nextcloud --background &
+# onedrive --monitor &
 
 # Mount remote drives
 rclone mount gdrive: ~/gdrive &
