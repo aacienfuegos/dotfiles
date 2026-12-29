@@ -1,0 +1,14 @@
+[Unit]
+Description=Bitwarden credential menu and clipboard
+BindsTo=dmbw-agent.service
+After=dmbw-agent.service
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/dm/dmbw _select
+TimeoutStopSec=2s
+KillMode=control-group
+LimitCORE=0
+UMask=0077
+StandardOutput=null
+StandardError=null

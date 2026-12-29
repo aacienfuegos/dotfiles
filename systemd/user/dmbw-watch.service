@@ -1,0 +1,15 @@
+[Unit]
+Description=Lock Bitwarden on system sleep and session lock
+
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStart=%h/.local/bin/dm/dmbw _watch
+RuntimeDirectory=dmbw-watch
+RuntimeDirectoryMode=0700
+TimeoutStartSec=10s
+TimeoutStopSec=2s
+LimitCORE=0
+UMask=0077
+StandardOutput=null
+StandardError=null
