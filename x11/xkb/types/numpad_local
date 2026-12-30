@@ -1,0 +1,11 @@
+partial xkb_types "mac" {
+	include "numpad(mac)"
+
+	// xdotool 4 aborts with BadAtom if a level has no name
+	override type "KEYPAD" {
+		modifiers = None;
+		map[None] = Level2;
+		level_name[Level1] = "Unreachable";
+		level_name[Level2] = "Number";
+	};
+};

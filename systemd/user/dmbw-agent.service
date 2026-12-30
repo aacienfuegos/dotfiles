@@ -1,0 +1,19 @@
+[Unit]
+Description=Bitwarden agent for dmbw
+BindsTo=dmbw-watch.service
+After=dmbw-watch.service
+
+[Service]
+Type=exec
+Environment=RBW_PROFILE=
+ExecStartPre=/usr/bin/rbw stop-agent
+ExecStart=/usr/bin/rbw-agent --no-daemonize
+ExecStartPost=%h/.local/bin/dm/dmbw _ready
+RuntimeMaxSec=20min
+TimeoutStartSec=10s
+TimeoutStopSec=2s
+KillMode=control-group
+LimitCORE=0
+UMask=0077
+StandardOutput=null
+StandardError=null

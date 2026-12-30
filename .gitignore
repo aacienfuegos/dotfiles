@@ -58,3 +58,8 @@ kdeconnect/*
 filezilla/*
 filezilla/filezilla.xml
 filezilla/layout.xml
+
+/rbw/
+/rbw-*/
+/Bitwarden/
+/Bitwarden CLI/

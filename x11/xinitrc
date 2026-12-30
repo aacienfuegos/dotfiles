@@ -17,7 +17,7 @@ fi
 # Start keyring
 eval $(/usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)
 export $(gnome-keyring-daemon --start --components=pkcs11,secrets,ssh,gpg)
-dbus-update-activation-environment --systemd DISPLAY
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_SESSION_ID XDG_SESSION_TYPE
 # eval $(gnome-keyring-daemon --start)
 # export SSH_AUTH_SOCK
 
@@ -25,5 +25,10 @@ dbus-update-activation-environment --systemd DISPLAY
 #while type dwm >/dev/null ; do dwm && continue || break ; done
 
 /usr/bin/prime-offload # load prime
-ssh-agent dwm
+systemctl --user daemon-reload
+dwm_bin="$HOME/.local/src/dwm/dwm"
+[ -x "$dwm_bin" ] || dwm_bin=dwm
+ssh-agent "$dwm_bin"
+"$HOME/.local/bin/dm/dmbw" lock
+systemctl --user stop dmbw-watch.service
 sudo /usr/bin/prime-switch # switch GPU
